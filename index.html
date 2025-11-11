@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habilidades Pensamiento Crítico - Diseño Gráfico Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'senati-blue': '#1e3a8a',
+                        'senati-light': '#3b82f6',
+                        'senati-dark': '#1e40af'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .nav-item.active {
+            background-color: #1e3a8a;
+            color: white;
+        }
+        body {
+            font-family: 'Georgia', serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        .study-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        .study-card:hover {
+            border-left-color: #1e3a8a;
+            background-color: rgba(30, 58, 138, 0.05);
+        }
+        .example-box {
+            background: linear-gradient(45deg, #f0f9ff, #e0f2fe);
+        }
+        .dark .example-box {
+            background: linear-gradient(45deg, #1e3a8a, #1e40af);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+    <!-- Dark mode detection -->
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+    </script>
+
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="bg-white p-3 rounded-lg mr-4">
+                        <img src="https://pfst.cf2.poecdn.net/base/image/93f1278ea6fcca3c0484d8045dcde6df7f169b43996b62509eac561deb39e5e0?w=3840&h=2160" 
+                             alt="Logo SENATI" class="h-12 w-auto">
+                    </div>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold">Habilidades Pensamiento Crítico</h1>
+                        <p class="text-blue-200">Diseño Gráfico Digital - Material de Estudio - SENATI</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 text-center">
+                <p class="text-lg font-medium text-blue-100">"Desarrolla tu capacidad de análisis y creatividad para el diseño profesional"</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center md:justify-start space-x-1 md:space-x-2">
+                <button onclick="showSection('inicio')" class="nav-item px-4 py-3 text-sm md:text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-senati-blue hover:text-white transition-colors duration-200 active">Inicio</button>
+                <button onclick="showSection('tema1')" class="nav-item px-4 py-3 text-sm md:text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-senati-blue hover:text-white transition-colors duration-200">Significado del PC</button>
+                <button onclick="showSection('tema2')" class="nav-item px-4 py-3 text-sm md:text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-senati-blue hover:text-white transition-colors duration-200">Razonamiento y Decisiones</button>
+                <button onclick="showSection('tema3')" class="nav-item px-4 py-3 text-sm md:text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-senati-blue hover:text-white transition-colors duration-200">Habilidades</button>
+                <button onclick="showSection('ejercicios')" class="nav-item px-4 py-3 text-sm md:text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-senati-blue hover:text-white transition-colors duration-200">Ejercicios</button>
+                <button onclick="showSection('practica')" class="nav-item px-4 py-3 text-sm md:text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-senati-blue hover:text-white transition-colors duration-200">Práctica</button>
+                <button onclick="showSection('evaluacion')" class="nav-item px-4 py-3 text-sm md:text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-senati-blue hover:text-white transition-colors duration-200">Preparación</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Inicio -->
+        <section id="inicio" class="content-section active">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-senati-blue dark:text-blue-400 mb-6">Bienvenido al Módulo de Habilidades del Pensamiento Crítico</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-senati-blue dark:text-blue-400 mb-4">🎯 Objetivos del Módulo</h3>
+                        <ul class="space-y-2 text-gray-700 dark:text-gray-300">
+                            <li>• Comprender el significado y características del pensamiento crítico</li>
+                            <li>• Desarrollar habilidades cognitivas para la toma de decisiones</li>
+                            <li>• Dominar las 8 habilidades fundamentales del pensamiento</li>
+                            <li>• Aplicar pensamiento crítico en proyectos de diseño gráfico</li>
+                            <li>• Crear vínculos conceptuales en el proceso creativo</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-50 dark:bg-gray-700/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-senati-blue dark:text-blue-400 mb-4">📚 Contenidos de Aprendizaje</h3>
+                        <div class="space-y-3 text-gray-700 dark:text-gray-300">
+                            <div>
+                                <h4 class="font-semibold text-senati-dark dark:text-blue-300">1. Significado del Pensamiento Crítico</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Definiciones, características, componentes y estándares de calidad</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-senati-dark dark:text-blue-300">2. Razonamiento para Toma de Decisiones</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Habilidades cognitivas y su relación con decisiones de diseño</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-senati-dark dark:text-blue-300">3. Habilidades del Pensamiento</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">8 destrezas esenciales para el diseñador profesional</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 dark:bg-yellow-900/20 p-6 rounded-lg mb-8 border-l-4 border-yellow-400">
+                    <h3 class="text-xl font-semibold text-yellow-800 dark:text-yellow-400 mb-3">💡 Para el Diseñador Gráfico</h3>
+                    <p class="text-gray-700 dark:text-gray-300">El pensamiento crítico es fundamental para crear diseños efectivos, comunicar mensajes claros y tomar decisiones creativas fundamentadas. Este módulo te preparará para enfrentar desafíos profesionales con criterio analítico y soluciones innovadoras.</p>
+                </div>
+
+                <div class="example-box p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-senati-blue dark:text-white mb-4">🎨 Aplicación en Diseño Gráfico</h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded shadow">
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Análisis Visual</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Evaluar composiciones, colores y tipografías con criterio crítico</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded shadow">
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Toma de Decisiones</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Elegir elementos visuales basándose en objetivos comunicacionales</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded shadow">
+                            <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Solución Creativa</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Resolver problemas de comunicación visual con pensamiento estructurado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tema 1: Significado del Pensamiento Crítico -->
+        <section id="tema1" class="content-section">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-senati-blue dark:text-blue-400 mb-6">1. Significado del Pensamiento Crítico</h2>
+                
+                <!-- ¿Qué es el pensamiento crítico? -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold text-senati-dark dark:text-blue-300 mb-4">1.1 ¿Qué es el Pensamiento Crítico?</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-purple-50 dark:bg-purple-900/20 p-6 rounded-lg">
+                            <h4 class="font-semibold text-purple-800 dark:text-purple-400 mb-3">Definición Integral</h4>
+                            <p class="text-gray-700 dark:text-gray-300 mb-4">El pensamiento crítico es un proceso mental disciplinado que permite analizar, evaluar y sintetizar información de manera objetiva para formar juicios fundamentados y tomar decisiones efectivas.</p>
+                            
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h5 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Etimología</h5>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Del griego <strong>"kritikós"</strong> = capacidad de discernir, juzgar y analizar</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
+                            <h4 class="font-semibold text-blue-800 dark:text-blue-400 mb-3">Autores Principales</h4>
+                            <div class="space-y-3">
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <strong class="text-blue-700 dark:text-blue-300">Lipman:</strong>
+                                    <span class="text-gray-600 dark:text-gray-400 text-sm">Auto correctivo, sensible al contexto, orientado por criterios</span>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <strong class="text-blue-700 dark:text-blue-300">Dewey:</strong>
+                                    <span class="text-gray-600 dark:text-gray-400 text-sm">Situación ambigua que presenta un dilema</span>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <strong class="text-blue-700 dark:text-blue-300">Ennis:</strong>
+                                    <span class="text-gray-600 dark:text-gray-400 text-sm">Reflexivo razonable que estudia en qué creer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ejemplo aplicado al diseño -->
+                    <div class="example-box p-6 rounded-lg mb-6">
+                        <h4 class="font-semibold text-senati-blue dark:text-white mb-3">🎨 Ejemplo en Diseño Gráfico</h4>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                            <p class="text-gray-700 dark:text-gray-300 mb-3"><strong>Situación:</strong> Debes diseñar el logo para una startup tecnológica dirigida a jóvenes emprendedores.</p>
+                            <div class="grid md:grid-cols-3 gap-3">
+                                <div>
+                                    <strong class="text-senati-blue dark:text-blue-400">Análisis (Lipman):</strong>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Auto corriges el diseño según feedback, consideras el contexto juvenil-tecnológico, te guías por criterios de legibilidad y modernidad.</p>
+                                </div>
+                                <div>
+                                    <strong class="text-senati-blue dark:text-blue-400">Dilema (Dewey):</strong>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">¿Usar colores vibrantes que gustan a jóvenes o colores corporativos que den seriedad profesional?</p>
+                                </div>
+                                <div>
+                                    <strong class="text-senati-blue dark:text-blue-400">Reflexión (Ennis):</strong>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Evalúas qué elementos visuales realmente comunicarán los valores de la marca.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Características del pensamiento crítico -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold text-senati-dark dark:text-blue-300 mb-4">1.2 Características del Pensamiento Crítico</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div class="study-card bg-green-50 dark:bg-green-900/20 p-4 rounded-lg">
+                                <h4 class="font-semibold text-green-800 dark:text-green-400 mb-2">🔍 Analítico</h4>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm">Descompone problemas complejos en elementos manejables para mejor comprensión.</p>
+                            </div>
+                            
+                            <div class="study-card bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 dark:text-blue-400 mb-2">🎯 Objetivo</h4>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm">Se basa en evidencia y hechos, minimizando sesgos personales.</p>
+                            </div>
+                            
+                            <div class="study-card bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg">
+                                <h4 class="font-semibold text-purple-800 dark:text-purple-400 mb-2">🔄 Reflexivo</h4>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm">Revisa y mejora continuamente los procesos de pensamiento.</p>
+                            </div>
+                            
+                            <div class="study-card bg-orange-50 dark:bg-orange-900/20 p-4 rounded-lg">
+                                <h4 class="font-semibold text-orange-800 dark:text-orange-400 mb-2">⚖️ Evaluativo</h4>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm">Juzga la calidad, credibilidad y valor de información y argumentos.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="study-card bg-red-50 dark:bg-red-900/20 p-4 rounded-lg">
+                                <h4 class="font-semibold text-red-800 dark:text-red-400 mb-2">🌐 Contextual</h4>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm">Considera circunstancias, cultura y situación específica.</p>
+                            </div>
+                            
+                            <div class="study-card bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800 dark:text-yellow-400 mb-2">🎨 Creativo</h4>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm">Genera soluciones innovadoras y alternativas novedosas.</p>
+                            </div>
+                            
+                            <div class="study-card bg-teal-50 dark:bg-teal-900/20 p-4 rounded-lg">
+                                <h4 class="font-semibold text-teal-800 dark:text-teal-400 mb-2">📊 Sistemático</h4>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm">Sigue metodologías ordenadas y procesos lógicos.</p>
+                            </div>
+                            
+                            <div class="study-card bg-indigo-50 dark:bg-indigo-900/20 p-4 rounded-lg">
+                                <h4 class="font-semibold text-indigo-800 dark:text-indigo-400 mb-2">🤝 Colaborativo</h4>
+                                <p class="text-gray-700 dark:text-gray-300 text-sm">Incorpora perspectivas múltiples y trabaja con otros.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Componentes cognitivos y no cognitivos -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold text-senati-dark dark:text-blue-300 mb-4">1.3 Componentes Cognitivos y No Cognitivos</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
+                            <h4 class="text-xl font-semibold text-blue-800 dark:text-blue-400 mb-4">🧠 Componentes Cognitivos</h4>
+                            <div class="space-y-3">
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Interpretación</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Comprender significados, categorías y contextos</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Análisis</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Identificar relaciones, examinar evidencia</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Evaluación</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Juzgar credibilidad y fortaleza lógica</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Inferencia</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Sacar conclusiones razonables</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Explicación</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Comunicar resultados del razonamiento</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Autorregulación</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Monitorear y corregir el propio pensamiento</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-orange-50 dark:bg-orange-900/20 p-6 rounded-lg">
+                            <h4 class="text-xl font-semibold text-orange-800 dark:text-orange-400 mb-4">❤️ Componentes No Cognitivos</h4>
+                            <div class="space-y-3">
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Curiosidad Intelectual</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Deseo de aprender y comprender</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Mente Abierta</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Tolerancia a perspectivas diferentes</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Flexibilidad</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Disposición a cambiar de opinión</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Escepticismo Saludable</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Cuestionar sin rechazar automáticamente</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Persistencia</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Perseverar ante dificultades complejas</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Honestidad Intelectual</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Reconocer limitaciones propias</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calidad del pensamiento (estándares) -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold text-senati-dark dark:text-blue-300 mb-4">1.4 Calidad del Pensamiento (Estándares)</h3>
+                    
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <div class="study-card bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg">
+                            <h4 class="font-semibold text-purple-800 dark:text-purple-400 mb-2">🎯 Claridad</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">Ideas expresadas de manera comprensible</p>
+                        </div>
+                        <div class="study-card bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                            <h4 class="font-semibold text-blue-800 dark:text-blue-400 mb-2">✅ Exactitud</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">Información libre de errores y verificable</p>
+                        </div>
+                        <div class="study-card bg-green-50 dark:bg-green-900/20 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-800 dark:text-green-400 mb-2">📏 Precisión</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">Nivel detallado apropiado al propósito</p>
+                        </div>
+                        <div class="study-card bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-lg">
+                            <h4 class="font-semibold text-yellow-800 dark:text-yellow-400 mb-2">🎯 Relevancia</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">Información conectada al tema central</p>
+                        </div>
+                        <div class="study-card bg-red-50 dark:bg-red-900/20 p-4 rounded-lg">
+                            <h4 class="font-semibold text-red-800 dark:text-red-400 mb-2">🏗️ Profundidad</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">Análisis que aborda complejidades</p>
+                        </div>
+                        <div class="study-card bg-indigo-50 dark:bg-indigo-900/20 p-4 rounded-lg">
+                            <h4 class="font-semibold text-indigo-800 dark:text-indigo-400 mb-2">🌐 Amplitud</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">Considera múltiples perspectivas</p>
+                        </div>
+                        <div class="study-card bg-teal-50 dark:bg-teal-900/20 p-4 rounded-lg">
+                            <h4 class="font-semibold text-teal-800 dark:text-teal-400 mb-2">🔗 Lógica</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">Razonamiento coherente y consistente</p>
+                        </div>
+                        <div class="study-card bg-orange-50 dark:bg-orange-900/20 p-4 rounded-lg">
+                            <h4 class="font-semibold text-orange-800 dark:text-orange-400 mb-2">⚖️ Justicia</h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400">Consideración equitativa de puntos de vista</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarea de Aprendizaje: Crear vínculos entre ideas -->
+                <div class="bg-senati-blue text-white p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-4">📝 Tarea de Aprendizaje 1.1: Crear Vínculos entre Ideas</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold mb-3">🎨 Ejemplos Prácticos en Diseño:</h4>
+                            <div class="space-y-3 text-blue-100 text-sm">
+                                <div>
+                                    <strong>Vinculo Conceptual:</strong>
+                                    <p>Conectar "minimalismo" (estilo) + "sostenibilidad" (valor) + "tecnología" (sector) = Diseño limpio que comunique innovación responsable</p>
+                                </div>
+                                <div>
+                                    <strong>Vinculo Visual:</strong>
+                                    <p>Relacionar colores fríos (confianza) + tipografía sans-serif (modernidad) + espacios en blanco (claridad) = Identidad corporativa tecnológica</p>
+                                </div>
+                                <div>
+                                    <strong>Vinculo Funcional:</strong>
+                                    <p>Unir legibilidad + estética + usabilidad = Diseño de interfaz efectivo</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3">🔧 Ejercicios para Practicar:</h4>
+                            <div class="space-y-2 text-blue-100 text-sm">
+                                <p>1. Conecta 3 conceptos aparentemente no relacionados en un diseño</p>
+                                <p>2. Encuentra vínculos entre psicología del color y objetivos de marca</p>
+                                <p>3. Relaciona tendencias de diseño con necesidades del usuario</p>
+                                <p>4. Vincula elementos tipográficos con personalidad de marca</p>
+                                <p>5. Conecta principios de composición con objetivos comunicacionales</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tema 2: Razonamiento para la toma de decisiones -->
+        <section id="tema2" class="content-section">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-senati-blue dark:text-blue-400 mb-6">2. Razonamiento para la Toma de Decisiones</h2>
+                
+                <!-- Desarrollo de habilidades cognitivas -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold text-senati-dark dark:text-blue-300 mb-4">2.1 Desarrollo de Habilidades Cognitivas</h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-6 mb-6">
+                        <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg">
+                            <h4 class="font-semibold text-green-800 dark:text-green-400 mb-3">🧩 Habilidades Básicas</h4>
+                            <ul class="space-y-2 text-gray-700 dark:text-gray-300 text-sm">
+                                <li>• <strong>Observación:</strong> Captar detalles relevantes</li>
+                                <li>• <strong>Comparación:</strong> Identificar similitudes y diferencias</li>
+                                <li>• <strong>Clasificación:</strong> Organizar por categorías</li>
+                                <li>• <strong>Ordenamiento:</strong> Secuenciar lógicamente</li>
+                                <li>• <strong>Descripción:</strong> Caracterizar con precisión</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
+                            <h4 class="font-semibold text-blue-800 dark:text-blue-400 mb-3">🔍 Habilidades Analíticas</h4>
+                            <ul class="space-y-2 text-gray-700 dark:text-gray-300 text-sm">
+                                <li>• <strong>Análisis:</strong> Descomponer en partes</li>
+                                <li>• <strong>Síntesis:</strong> Integrar elementos</li>
+                                <li>• <strong>Inferencia:</strong> Derivar conclusiones</li>
+                                <li>• <strong>Evaluación:</strong> Juzgar con criterios</li>
+                                <li>• <strong>Interpretación:</strong> Dar significado</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-purple-50 dark:bg-purple-900/20 p-6 rounded-lg">
+                            <h4 class="font-semibold text-purple-800 dark:text-purple-400 mb-3">🎯 Habilidades Superiores</h4>
+                            <ul class="space-y-2 text-gray-700 dark:text-gray-300 text-sm">
+                                <li>• <strong>Resolución de problemas:</strong> Encontrar soluciones</li>
+                                <li>• <strong>Toma de decisiones:</strong> Elegir alternativas</li>
+                                <li>• <strong>Pensamiento creativo:</strong> Generar ideas</li>
+                                <li>• <strong>Metacognición:</strong> Reflexionar sobre pensar</li>
+                                <li>• <strong>Transferencia:</strong> Aplicar conocimiento</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Proceso de desarrollo cognitivo -->
+                    <div class="example-box p-6 rounded-lg mb-6">
+                        <h4 class="font-semibold text-senati-blue dark:text-white mb-3">📈 Proceso de Desarrollo Cognitivo en Diseño</h4>
+                        <div class="grid md:grid-cols-4 gap-4">
+                            <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                <h5 class="font-semibold text-senati-blue dark:text-blue-400 text-sm mb-1">1. Novato</h5>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">Aplica reglas básicas, pensamiento literal</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                <h5 class="font-semibold text-senati-blue dark:text-blue-400 text-sm mb-1">2. Principiante</h5>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">Reconoce patrones, aplica principios</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                <h5 class="font-semibold text-senati-blue dark:text-blue-400 text-sm mb-1">3. Competente</h5>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">Adapta estrategias, piensa contextualmente</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                <h5 class="font-semibold text-senati-blue dark:text-blue-400 text-sm mb-1">4. Experto</h5>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">Intuición refinada, innovación constante</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relación entre toma de decisiones y pensamiento crítico -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold text-senati-dark dark:text-blue-300 mb-4">2.2 Relación entre Toma de Decisiones y Pensamiento Crítico</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
+                            <h4 class="font-semibold text-blue-800 dark:text-blue-400 mb-3">🔗 Tipos de Relaciones</h4>
+                            <div class="space-y-3">
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Relaciones Subjetivas</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Basadas en experiencias personales, emociones e intuición individual</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Relaciones Intersubjetivas</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Compartidas entre múltiples personas, basadas en consenso y diálogo</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Relación Pragmática</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Enfocada en resultados prácticos y aplicación efectiva</p>
+                                </div>
+                                <div class="bg-white dark:bg-gray-700 p-3 rounded">
+                                    <h5 class="font-semibold text-gray-800 dark:text-gray-200">Relación Teórico-Práctica</h5>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Combina fundamentos conceptuales con aplicación práctica</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-orange-50 dark:bg-orange-900/20 p-6 rounded-lg">
+                            <h4 class="font-semibold text-orange-800 dark:text-orange-400 mb-3">⚙️ Proceso de Toma de Decisiones</h4>
+                            <div class="space-y-2">
+                                <div class="flex items-center">
+                                    <span class="bg-orange-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3">1</span>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300">Identificar el problema</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="bg-orange-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3">2</span>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300">Recopilar información relevante</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="bg-orange-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3">3</span>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300">Generar alternativas</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="bg-orange-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3">4</span>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300">Evaluar opciones</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="bg-orange-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3">5</span>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300">Seleccionar la mejor opción</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="bg-orange-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3">6</span>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300">Implementar la decisión</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="bg-orange-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3">7</span>
+                                    <span class="text-sm text-gray-700 dark:text-gray-300">Evaluar resultados</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Características de la decisión disciplinar -->
+                    <div class="bg-purple-50 dark:bg-purple-900/20 p-6 rounded-lg mb-6">
+                        <h4 class="font-semibold text-purple-800 dark:text-purple-400 mb-3">🎓 Decisión Disciplinar en Diseño</h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <h5 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Bases Racionales:</h5>
+                                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <li>• Fundamentos teóricos del diseño</li>
+                                    <li>• Principios de comunicación visual</li>
+                                    <li>• Metodologías científicas aplicadas</li>
+                                    <li>• Evidencia empírica validada</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Fuentes Confiables:</h5>
+                                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <li>• Investigación académica revisada</li>
+                                    <li>• Autores reconocidos en diseño</li>
+                                    <li>• Estudios de casos documentados</li>
+                                    <li>• Aparato crítico como validación</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarea de Aprendizaje: Elaborar conocimiento a partir de información -->
+                <div class="bg-senati-blue text-white p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-4">📝 Tarea de Aprendizaje 2.1: Elaborar Conocimiento a partir de Información</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold mb-3">🔍 Proceso de Elaboración:</h4>
+                            <div class="space-y-3 text-blue-100 text-sm">
+                                <div>
+                                    <strong>1. Recolección:</strong>
+                                    <p>Buscar información de fuentes confiables sobre tendencias de diseño, psicología del color, tipografía</p>
+                                </div>
+                                <div>
+                                    <strong>2. Análisis:</strong>
+                                    <p>Examinar datos, identificar patrones, evaluar credibilidad de fuentes</p>
+                                </div>
+                                <div>
+                                    <strong>3. Síntesis:</strong>
+                                    <p>Integrar información diversa en un marco coherente aplicable al diseño</p>
+                                </div>
+                                <div>
+                                    <strong>4. Aplicación:</strong>
+                                    <p>Transformar conocimiento en decisiones de diseño fundamentadas</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3">🎨 Ejemplo Práctico:</h4>
+                            <div class="bg-blue-800 p-4 rounded text-blue-100 text-sm">
+                                <p class="mb-2"><strong>Situación:</strong> Diseñar campaña para ONG ambiental</p>
+                                <p class="mb-2"><strong>Información recolectada:</strong></p>
+                                <ul class="text-xs space-y-1 mb-2">
+                                    <li>• Verde = naturaleza, esperanza (psicología)</li>
+                                    <li>• Sans-serif = modernidad, claridad (tipografía)</li>
+                                    <li>• Imágenes reales > ilustraciones (tendencia)</li>
+                                    <li>• Público joven prefiere redes sociales (mercadeo)</li>
+                                </ul>
+                                <p><strong>Conocimiento elaborado:</strong> Diseño con verde natural + tipografía clara + fotografías impactantes + formato optimizado para redes = Comunicación efectiva con audiencia objetivo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tema 3: Habilidades del pensamiento -->
+        <section id="tema3" class="content-section">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-senati-blue dark:text-blue-400 mb-6">3. Habilidades del Pensamiento Crítico</h2>
+                
+                <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg mb-8">
+                    <h3 class="text-xl font-semibold text-blue-800 dark:text-blue-400 mb-3">🎯 Las 8 Habilidades Esenciales</h3>
+                    <p class="text-gray-700 dark:text-gray-300">Dominar estas habilidades te permitirá abordar proyectos de diseño con metodología profesional y criterio fundamentado.</p>
+                </div>
+
+                <!-- Las 8 habilidades principales -->
+                <div class="space-y-8">
+                    <!-- Analizar -->
+                    <div class="study-card bg-purple-50 dark:bg-purple-900/20 p-6 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-purple-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-lg mr-4">A</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-purple-800 dark:text-purple-400">ANALIZAR</h3>
+                                <p class="text-purple-600 dark:text-purple-300 text-sm">Mirada minuciosa y sistemática</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Definición</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Descomponer elementos complejos en partes más simples para comprender estructura, relaciones y funcionamiento.</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">En Diseño</h4>
+                                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <li>• Descomponer brief del cliente</li>
+                                    <li>• Analizar competencia</li>
+                                    <li>• Examinar elementos visuales</li>
+                                    <li>• Estudiar público objetivo</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Ejemplo Práctico</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Analizar un logo exitoso: ¿Qué tipografía usa? ¿Qué colores y por qué? ¿Cómo se relaciona con la industria? ¿Qué emociones genera?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comparar -->
+                    <div class="study-card bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-blue-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-lg mr-4">C</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-blue-800 dark:text-blue-400">COMPARAR</h3>
+                                <p class="text-blue-600 dark:text-blue-300 text-sm">Identificar diferencias y semejanzas</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Definición</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Examinar dos o más elementos para identificar similitudes, diferencias y relaciones entre ellos.</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">En Diseño</h4>
+                                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <li>• Comparar propuestas de diseño</li>
+                                    <li>• Contrastar estilos visuales</li>
+                                    <li>• Evaluar alternativas tipográficas</li>
+                                    <li>• Analizar benchmarks</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Ejemplo Práctico</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Comparar 3 opciones de paleta de colores: ¿Cuál transmite mejor los valores de marca? ¿Cuál es más legible? ¿Cuál diferencia del competidor?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inferir -->
+                    <div class="study-card bg-green-50 dark:bg-green-900/20 p-6 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-green-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-lg mr-4">I</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-green-800 dark:text-green-400">INFERIR</h3>
+                                <p class="text-green-600 dark:text-green-300 text-sm">Interpretar realidad a partir de información</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Definición</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Derivar conclusiones lógicas basadas en evidencia disponible y razonamiento deductivo o inductivo.</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">En Diseño</h4>
+                                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <li>• Inferir preferencias del usuario</li>
+                                    <li>• Deducir efectividad de diseños</li>
+                                    <li>• Predecir reacciones emotivas</li>
+                                    <li>• Anticipar tendencias</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Ejemplo Práctico</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Si el público objetivo son jóvenes urbanos y usan mucho Instagram, infiero que prefieren diseños con alto contraste y elementos visuales llamativos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Argumentar -->
+                    <div class="study-card bg-orange-50 dark:bg-orange-900/20 p-6 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-orange-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-lg mr-4">A</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-orange-800 dark:text-orange-400">ARGUMENTAR</h3>
+                                <p class="text-orange-600 dark:text-orange-300 text-sm">Acción comunicativa para convencer</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Definición</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Presentar razones lógicas y evidencia para defender una posición o convencer sobre una propuesta.</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">En Diseño</h4>
+                                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <li>• Defender propuesta ante cliente</li>
+                                    <li>• Justificar decisiones creativas</li>
+                                    <li>• Explicar concepto de campaña</li>
+                                    <li>• Convencer sobre cambios</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Ejemplo Práctico</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">"Propongo azul porque estudios muestran que genera confianza en servicios financieros, es el color preferido del 40% de su público objetivo, y diferencia de competidores que usan rojo."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resumir -->
+                    <div class="study-card bg-red-50 dark:bg-red-900/20 p-6 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-red-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-lg mr-4">R</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-red-800 dark:text-red-400">RESUMIR</h3>
+                                <p class="text-red-600 dark:text-red-300 text-sm">Reducir a términos breves y precisos</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Definición</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Condensar información extensa en sus elementos más esenciales manteniendo el significado principal.</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">En Diseño</h4>
+                                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <li>• Sintetizar brief extenso</li>
+                                    <li>• Condensar feedback cliente</li>
+                                    <li>• Resumir investigación</li>
+                                    <li>• Simplificar conceptos complejos</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Ejemplo Práctico</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Brief de 10 páginas resumido: "Startup tech busca logo moderno, confiable, que funcione digital y físico, dirigido a millennials profesionales, presupuesto medio, entrega 2 semanas."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interpretar -->
+                    <div class="study-card bg-teal-50 dark:bg-teal-900/20 p-6 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-teal-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-lg mr-4">I</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-teal-800 dark:text-teal-400">INTERPRETAR</h3>
+                                <p class="text-teal-600 dark:text-teal-300 text-sm">Dar significado y comprensión</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Definición</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Explicar el significado, importancia o implicaciones de información, datos o situaciones.</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">En Diseño</h4>
+                                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <li>• Interpretar necesidades del cliente</li>
+                                    <li>• Entender códigos culturales</li>
+                                    <li>• Descifrar feedback ambiguo</li>
+                                    <li>• Comprender tendencias</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Ejemplo Práctico</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Cliente dice "quiero algo más juvenil" → Interpreto: colores vibrantes, tipografía casual, lenguaje informal, referencias culturales actuales, formato digital principalmente.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Esquematizar -->
+                    <div class="study-card bg-indigo-50 dark:bg-indigo-900/20 p-6 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-indigo-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-lg mr-4">E</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-indigo-800 dark:text-indigo-400">ESQUEMATIZAR</h3>
+                                <p class="text-indigo-600 dark:text-indigo-300 text-sm">Organizar visualmente la información</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Definición</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Representar información de manera visual y estructurada para facilitar comprensión y análisis.</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">En Diseño</h4>
+                                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <li>• Crear wireframes</li>
+                                    <li>• Mapas conceptuales</li>
+                                    <li>• Diagramas de flujo</li>
+                                    <li>• Moodboards organizados</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Ejemplo Práctico</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Esquematizar proceso de branding: Investigación → Estrategia → Concepto → Diseño → Implementación → Evaluación, con herramientas y entregables de cada fase.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preguntar -->
+                    <div class="study-card bg-yellow-50 dark:bg-yellow-900/20 p-6 rounded-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-yellow-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-lg mr-4">P</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-yellow-800 dark:text-yellow-400">PREGUNTAR</h3>
+                                <p class="text-yellow-600 dark:text-yellow-300 text-sm">Formular cuestionamientos estratégicos</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Definición</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Formular preguntas efectivas que revelen información importante y guíen el proceso de pensamiento.</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">En Diseño</h4>
+                                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <li>• Preguntas al cliente (brief)</li>
+                                    <li>• Cuestionar decisiones propias</li>
+                                    <li>• Indagar sobre usuarios</li>
+                                    <li>• Evaluar efectividad</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">Ejemplo Práctico</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Preguntas clave: ¿Qué objetivo específico busca? ¿Quién es su competencia directa? ¿Cómo mide éxito? ¿Qué NO quiere transmitir? ¿En qué medios se usará?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarea de Aprendizaje: Desarrollar habilidades -->
+                <div class="bg-senati-blue text-white p-6 rounded-lg mt-8">
+                    <h3 class="text-xl font-semibold mb-4">📝 Tarea de Aprendizaje 3.1: Desarrollar Habilidades del Pensamiento Crítico</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold mb-3">🎯 Ejercicio Integrador:</h4>
+                            <div class="bg-blue-800 p-4 rounded text-blue-100 text-sm">
+                                <p class="mb-2"><strong>Proyecto:</strong> Rediseño de identidad corporativa</p>
+                                <div class="space-y-2">
+                                    <p><strong>Analizar:</strong> Examina la marca actual, competencia, mercado</p>
+                                    <p><strong>Comparar:</strong> Contrasta 3 enfoques diferentes de diseño</p>
+                                    <p><strong>Inferir:</strong> Deduce preferencias del público objetivo</p>
+                                    <p><strong>Preguntar:</strong> ¿Qué valores debe transmitir?</p>
+                                    <p><strong>Esquematizar:</strong> Crea mapa conceptual del proceso</p>
+                                    <p><strong>Interpretar:</strong> Entiende códigos de la industria</p>
+                                    <p><strong>Resumir:</strong> Sintetiza hallazgos en brief ejecutivo</p>
+                                    <p><strong>Argumentar:</strong> Defiende propuesta final</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3">🔧 Plan de Desarrollo:</h4>
+                            <div class="space-y-2 text-blue-100 text-sm">
+                                <p><strong>Semana 1-2:</strong> Practica análisis y comparación diaria</p>
+                                <p><strong>Semana 3-4:</strong> Desarrolla habilidades de inferencia y interpretación</p>
+                                <p><strong>Semana 5-6:</strong> Perfecciona argumentación y síntesis</p>
+                                <p><strong>Semana 7-8:</strong> Integra todas las habilidades en proyectos complejos</p>
+                                <p class="mt-3 font-semibold">💡 Tip: Aplica una habilidad diferente cada día en tus actividades de diseño</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejercicios Prácticos -->
+        <section id="ejercicios" class="content-section">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-senati-blue dark:text-blue-400 mb-6">🎯 Ejercicios Prácticos</h2>
+                
+                <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg mb-8">
+                    <h3 class="text-xl font-semibold text-blue-800 dark:text-blue-400 mb-3">💪 Desarrolla tus Habilidades</h3>
+                    <p class="text-gray-700 dark:text-gray-300">Practica cada habilidad del pensamiento crítico con ejercicios específicos aplicados al diseño gráfico. Cada ejercicio está diseñado para reforzar conceptos clave del módulo.</p>
+                </div>
+
+                <!-- Ejercicios por habilidad -->
+                <div class="space-y-8">
+                    <!-- Ejercicios de Análisis -->
+                    <div class="bg-purple-50 dark:bg-purple-900/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-purple-800 dark:text-purple-400 mb-4">🔍 Ejercicios de ANÁLISIS</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">Ejercicio 1: Análisis de Logo</h4>
+                                <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Selecciona el logo de una marca conocida y analízalo sistemáticamente:</p>
+                                    <ul class="text-xs text-gray-600 dark:text-gray-400 space-y-1">
+                                        <li>• ¿Qué elementos tipográficos utiliza?</li>
+                                        <li>• ¿Qué paleta de colores emplea y por qué?</li>
+                                        <li>• ¿Qué formas geométricas predominan?</li>
+                                        <li>• ¿Cómo se relaciona con los valores de marca?</li>
+                                        <li>• ¿Qué emociones busca generar?</li>
+                                        <li>• ¿Es escalable y funcional?</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">Ejercicio 2: Análisis de Composición</h4>
+                                <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Examina un afiche publicitario exitoso:</p>
+                                    <ul class="text-xs text-gray-600 dark:text-gray-400 space-y-1">
+                                        <li>• ¿Cómo está organizada la jerarquía visual?</li>
+                                        <li>• ¿Qué principios de diseño utiliza?</li>
+                                        <li>• ¿Cómo dirige la atención del espectador?</li>
+                                        <li>• ¿Qué elementos son prescindibles?</li>
+                                        <li>• ¿El mensaje es claro y directo?</li>
+                                        <li>• ¿Se adapta al medio de distribución?</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicios de Comparación -->
+                    <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-blue-800 dark:text-blue-400 mb-4">⚖️ Ejercicios de COMPARACIÓN</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">Ejercicio 1: Comparación de Estilos</h4>
+                                <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Compara minimalismo vs. maximalismo en diseño:</p>
+                                    <div class="grid grid-cols-2 gap-2 text-xs text-gray-600 dark:text-gray-400">
+                                        <div>
+                                            <strong>Semejanzas:</strong>
+                                            <ul class="space-y-1">
+                                                <li>• Buscan impacto visual</li>
+                                                <li>• Requieren equilibrio</li>
+                                                <li>• Transmiten personalidad</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <strong>Diferencias:</strong>
+                                            <ul class="space-y-1">
+                                                <li>• Cantidad de elementos</li>
+                                                <li>• Uso del espacio blanco</li>
+                                                <li>• Complejidad visual</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">Ejercicio 2: Benchmarking de Competencia</h4>
+                                <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Analiza 3 marcas del mismo sector:</p>
+                                    <ul class="text-xs text-gray-600 dark:text-gray-400 space-y-1">
+                                        <li>• ¿Qué estrategias visuales comunes usan?</li>
+                                        <li>• ¿En qué se diferencia cada una?</li>
+                                        <li>• ¿Cuál comunica mejor sus valores?</li>
+                                        <li>• ¿Qué oportunidades de diferenciación existen?</li>
+                                        <li>• ¿Cuál tiene mejor consistencia visual?</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicios de Argumentación -->
+                    <div class="bg-orange-50 dark:bg-orange-900/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-orange-800 dark:text-orange-400 mb-4">💬 Ejercicios de ARGUMENTACIÓN</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">Ejercicio 1: Defensa de Propuesta</h4>
+                                <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Estructura tu argumentación para defender una decisión de diseño:</p>
+                                    <div class="space-y-2 text-xs text-gray-600 dark:text-gray-400">
+                                        <p><strong>1. Premisa:</strong> El objetivo del cliente es X</p>
+                                        <p><strong>2. Evidencia:</strong> Estudios muestran que Y funciona para X</p>
+                                        <p><strong>3. Razonamiento:</strong> Por lo tanto, mi propuesta Y es apropiada</p>
+                                        <p><strong>4. Ejemplos:</strong> Casos exitosos similares</p>
+                                        <p><strong>5. Conclusión:</strong> Esta solución cumplirá objetivos</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">Ejercicio 2: Debate de Conceptos</h4>
+                                <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Argumenta a favor y en contra de usar tendencias actuales:</p>
+                                    <div class="grid grid-cols-2 gap-2 text-xs text-gray-600 dark:text-gray-400">
+                                        <div>
+                                            <strong>A favor:</strong>
+                                            <ul class="space-y-1">
+                                                <li>• Conecta con audiencia actual</li>
+                                                <li>• Muestra modernidad</li>
+                                                <li>• Facilita aceptación</li>
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <strong>En contra:</strong>
+                                            <ul class="space-y-1">
+                                                <li>• Puede volverse obsoleto</li>
+                                                <li>• Falta de originalidad</li>
+                                                <li>• Saturación del mercado</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio Integrador -->
+                    <div class="example-box p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-senati-blue dark:text-white mb-4">🎨 Ejercicio Integrador: Proyecto Completo</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">Situación del Proyecto:</h4>
+                                <div class="bg-white dark:bg-gray-700 p-4 rounded text-sm">
+                                    <p class="text-gray-700 dark:text-gray-300 mb-3"><strong>Cliente:</strong> Cafetería independiente que quiere competir con cadenas grandes</p>
+                                    <p class="text-gray-700 dark:text-gray-300 mb-3"><strong>Objetivo:</strong> Crear identidad visual que transmita calidad artesanal y ambiente acogedor</p>
+                                    <p class="text-gray-700 dark:text-gray-300"><strong>Público:</strong> Profesionales jóvenes, estudiantes universitarios, freelancers</p>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">Aplica todas las habilidades:</h4>
+                                <div class="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                                    <p>🔍 <strong>Analizar:</strong> El mercado de cafeterías locales</p>
+                                    <p>⚖️ <strong>Comparar:</strong> Starbucks vs. cafeterías independientes exitosas</p>
+                                    <p>🧠 <strong>Inferir:</strong> Qué valora el público objetivo</p>
+                                    <p>💬 <strong>Argumentar:</strong> Por qué tu concepto funcionará</p>
+                                    <p>📝 <strong>Resumir:</strong> Propuesta en elevator pitch</p>
+                                    <p>🎯 <strong>Interpretar:</strong> Códigos visuales del sector</p>
+                                    <p>📊 <strong>Esquematizar:</strong> Proceso de implementación</p>
+                                    <p>❓ <strong>Preguntar:</strong> ¿Qué elementos son esenciales?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Práctica con Casos Reales -->
+        <section id="practica" class="content-section">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-senati-blue dark:text-blue-400 mb-6">📚 Práctica con Casos Reales</h2>
+                
+                <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg mb-8">
+                    <h3 class="text-xl font-semibold text-green-800 dark:text-green-400 mb-3">🎯 Casos de Estudio</h3>
+                    <p class="text-gray-700 dark:text-gray-300">Aplica el pensamiento crítico a casos reales del diseño gráfico. Cada caso te ayudará a conectar teoría con práctica profesional.</p>
+                </div>
+
+                <!-- Casos de estudio -->
+                <div class="space-y-8">
+                    <!-- Caso 1: Rebranding Nike -->
+                    <div class="bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4">📖 Caso 1: Evolución del Logo Nike (1971-presente)</h3>
+                        
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">📝 Contexto Histórico</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">En 1971, estudiante Carolyn Davidson diseñó el "swoosh" por $35. Evolucionó de logo complejo a símbolo minimalista reconocido mundialmente.</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-500"><strong>Aplica:</strong> Analizar evolución temporal</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">🎯 Decisiones Críticas</h4>
+                                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <li>• Eliminar texto "Nike" (1995)</li>
+                                    <li>• Mantener solo el swoosh</li>
+                                    <li>• Apostar por símbolo abstracto</li>
+                                    <li>• Consistencia en todos los medios</li>
+                                </ul>
+                                <p class="text-xs text-gray-500 dark:text-gray-500 mt-2"><strong>Aplica:</strong> Inferir estrategia de marca</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">💡 Lecciones Aprendidas</h4>
+                                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <li>• Simplicidad = Memorabilidad</li>
+                                    <li>• Consistencia construye reconocimiento</li>
+                                    <li>• El diseño debe funcionar sin texto</li>
+                                    <li>• La evolución debe ser gradual</li>
+                                </ul>
+                                <p class="text-xs text-gray-500 dark:text-gray-500 mt-2"><strong>Aplica:</strong> Argumentar decisiones de diseño</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded">
+                            <h5 class="font-semibold text-yellow-800 dark:text-yellow-400 mb-2">🤔 Preguntas para Reflexión:</h5>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-700 dark:text-gray-300">
+                                <ul class="space-y-1">
+                                    <li>• ¿Por qué funcionó eliminar el texto?</li>
+                                    <li>• ¿Cómo interpretarías el símbolo "swoosh"?</li>
+                                    <li>• ¿Qué valores de marca comunica?</li>
+                                </ul>
+                                <ul class="space-y-1">
+                                    <li>• ¿Cómo compararías con logos de Adidas?</li>
+                                    <li>• ¿Qué puedes resumir de su estrategia?</li>
+                                    <li>• ¿Cómo esquematizarías su evolución?</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Caso 2: Airbnb Rebranding -->
+                    <div class="bg-gradient-to-r from-pink-100 to-red-100 dark:from-pink-900/20 dark:to-red-900/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-red-800 dark:text-red-400 mb-4">📖 Caso 2: Rebranding Airbnb (2014) - "Belong Anywhere"</h3>
+                        
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">🎯 Problema Identificado</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">El logo anterior no representaba la evolución de startup a plataforma global de experiencias de viaje. Necesitaban transmitir pertenencia y comunidad.</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-500"><strong>Aplica:</strong> Analizar necesidades de cambio</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">🔄 Proceso Crítico</h4>
+                                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <li>• Investigación con usuarios globales</li>
+                                    <li>• 100+ conceptos explorados</li>
+                                    <li>• Símbolo único: "Bélo"</li>
+                                    <li>• Sistema visual completo</li>
+                                </ul>
+                                <p class="text-xs text-gray-500 dark:text-gray-500 mt-2"><strong>Aplica:</strong> Esquematizar proceso creativo</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">⚡ Controversia y Aprendizaje</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Recibió críticas iniciales por parecerse a otros símbolos. Sin embargo, se posicionó exitosamente como símbolo de comunidad.</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-500"><strong>Aplica:</strong> Interpretar feedback negativo</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 bg-pink-50 dark:bg-pink-900/20 p-4 rounded">
+                            <h5 class="font-semibold text-pink-800 dark:text-pink-400 mb-2">💭 Análisis Crítico:</h5>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <h6 class="font-semibold text-gray-800 dark:text-gray-200 mb-1">Decisiones Acertadas:</h6>
+                                    <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                        <li>• Símbolo memorable y escalable</li>
+                                        <li>• Concepto de pertenencia claro</li>
+                                        <li>• Sistema visual cohesivo</li>
+                                        <li>• Aplicación consistente</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h6 class="font-semibold text-gray-800 dark:text-gray-200 mb-1">Desafíos Enfrentados:</h6>
+                                    <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                        <li>• Críticas por similitudes visuales</li>
+                                        <li>• Resistencia inicial del público</li>
+                                        <li>• Necesidad de educar sobre el concepto</li>
+                                        <li>• Proceso de adopción gradual</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Caso 3: Spotify Rebranding -->
+                    <div class="bg-gradient-to-r from-green-100 to-teal-100 dark:from-green-900/20 dark:to-teal-900/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-green-800 dark:text-green-400 mb-4">📖 Caso 3: Evolución Visual de Spotify (2006-presente)</h3>
+                        
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">🎵 Identidad Sonora a Visual</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">Desafío: traducir experiencia auditiva a lenguaje visual. Solución: ondas sonoras estilizadas en verde vibrante que evoca energía musical.</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-500"><strong>Aplica:</strong> Comparar medium sonoro vs visual</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">🔄 Adaptación Digital</h4>
+                                <ul class="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+                                    <li>• Diseño responsivo desde el inicio</li>
+                                    <li>• Iconografía simple para interfaces</li>
+                                    <li>• Verde característico (#1DB954)</li>
+                                    <li>• Tipografía custom "Spotify Circular"</li>
+                                </ul>
+                                <p class="text-xs text-gray-500 dark:text-gray-500 mt-2"><strong>Aplica:</strong> Resumir estrategia digital</p>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-2">📊 Datos que Guían Diseño</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Usa datos de usuario para personalizar experiencias visuales: Wrapped anual, playlists automáticas, recomendaciones visuales.</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-500"><strong>Aplica:</strong> Inferir comportamiento de usuario</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ejercicio de Aplicación -->
+                    <div class="bg-senati-blue text-white p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold mb-4">🎯 Tu Turno: Análisis de Caso Personal</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-3">📋 Instrucciones:</h4>
+                                <div class="bg-blue-800 p-4 rounded text-blue-100 text-sm">
+                                    <p class="mb-3">Selecciona una marca que haya cambiado su identidad visual recientemente:</p>
+                                    <ol class="list-decimal list-inside space-y-1">
+                                        <li>Documenta el cambio (antes/después)</li>
+                                        <li>Investiga las razones oficiales del cambio</li>
+                                        <li>Analiza la recepción del público</li>
+                                        <li>Evalúa el éxito de la transición</li>
+                                        <li>Propón mejoras o alternativas</li>
+                                    </ol>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3">🔍 Preguntas Guía:</h4>
+                                <div class="space-y-2 text-blue-100 text-sm">
+                                    <p>• ¿Qué habilidades de pensamiento crítico aplicarás?</p>
+                                    <p>• ¿Cómo analizarás el contexto del cambio?</p>
+                                    <p>• ¿Con qué compararás el nuevo diseño?</p>
+                                    <p>• ¿Qué puedes inferir sobre la estrategia?</p>
+                                    <p>• ¿Cómo interpretarías la recepción del público?</p>
+                                    <p>• ¿Cómo resumirías tus conclusiones?</p>
+                                    <p>• ¿Qué argumentos presentarías sobre su efectividad?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preparación para Evaluaciones -->
+        <section id="evaluacion" class="content-section">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold text-senati-blue dark:text-blue-400 mb-6">📝 Preparación para Evaluaciones</h2>
+                
+                <div class="bg-yellow-50 dark:bg-yellow-900/20 p-6 rounded-lg mb-8 border-l-4 border-yellow-400">
+                    <h3 class="text-xl font-semibold text-yellow-800 dark:text-yellow-400 mb-3">⚠️ Importante</h3>
+                    <p class="text-gray-700 dark:text-gray-300">Esta sección te ayuda a prepararte para las autoevaluaciones. Estudia cada concepto cuidadosamente y practica con las preguntas de ejemplo. <strong>No memorices respuestas, comprende los conceptos.</strong></p>
+                </div>
+
+                <!-- Conceptos clave por tema -->
+                <div class="space-y-8">
+                    <!-- Tema 1: Conceptos fundamentales -->
+                    <div class="bg-purple-50 dark:bg-purple-900/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-purple-800 dark:text-purple-400 mb-4">📚 Tema 1: Conceptos Fundamentales del Pensamiento Crítico</h3>
+                        
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">🌟 Conceptos Clave</h4>
+                                <div class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                                    <p><strong>Etimología:</strong> Del griego "kritikós" (capaz de juzgar)</p>
+                                    <p><strong>Lipman:</strong> Auto correctivo, sensible al contexto, orientado por criterios</p>
+                                    <p><strong>Dewey:</strong> Situación ambigua que presenta un dilema</p>
+                                    <p><strong>Ennis:</strong> Reflexivo razonable que estudia en qué creer</p>
+                                    <p><strong>Ennis también:</strong> Identificó cinco categorías genéricas</p>
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">📖 Para Recordar</h4>
+                                <div class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                                    <p>• Cada autor tiene una definición específica</p>
+                                    <p>• Lipman enfatiza la auto-corrección</p>
+                                    <p>• Dewey se centra en situaciones problemáticas</p>
+                                    <p>• Ennis destaca el aspecto reflexivo</p>
+                                    <p>• El origen griego es importante conocerlo</p>
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">💡 Tips de Estudio</h4>
+                                <div class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                                    <p>• Asocia cada autor con una palabra clave</p>
+                                    <p>• Practica escribir las definiciones</p>
+                                    <p>• Comprende las diferencias entre enfoques</p>
+                                    <p>• Relaciona con ejemplos de diseño</p>
+                                    <p>• No confundas autores con definiciones</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tema 2: Toma de decisiones -->
+                    <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-green-800 dark:text-green-400 mb-4">🎯 Tema 2: Razonamiento y Toma de Decisiones</h3>
+                        
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">🔗 Relaciones Clave</h4>
+                                <div class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                                    <p><strong>Dos relaciones principales:</strong></p>
+                                    <p>• Subjetivas (personales/individuales)</p>
+                                    <p>• Intersubjetivas (compartidas/consenso)</p>
+                                    <p><strong>Otras relaciones:</strong></p>
+                                    <p>• Pragmática (orientada a resultados)</p>
+                                    <p>• Teórico-práctica (fundamento + aplicación)</p>
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">⚙️ Toma de Decisiones</h4>
+                                <div class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                                    <p><strong>Definición:</strong> Resolver problemas actuales o potenciales</p>
+                                    <p><strong>Decisión disciplinar:</strong> Tiene bases racionales (no empíricas)</p>
+                                    <p><strong>Fuentes confiables:</strong> Requieren aparato crítico</p>
+                                    <p><strong>Aparato crítico:</strong> Sistema de validación</p>
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">🎯 Puntos Importantes</h4>
+                                <div class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                                    <p>• Distinguir subjetivo vs intersubjetivo</p>
+                                    <p>• Bases racionales (no empíricas ni creativas)</p>
+                                    <p>• Aparato crítico valida fuentes</p>
+                                    <p>• Teórico-práctica combina ambos aspectos</p>
+                                    <p>• Toma de decisiones resuelve problemas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tema 3: Habilidades -->
+                    <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-blue-800 dark:text-blue-400 mb-4">🛠️ Tema 3: Habilidades del Pensamiento Crítico</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">📋 Las 8 Habilidades y sus Definiciones</h4>
+                                <div class="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                                    <p><strong>Analizar:</strong> Mirada minuciosa y sistemática</p>
+                                    <p><strong>Resumir:</strong> Términos breves y precisos, lo esencial</p>
+                                    <p><strong>Comparar:</strong> Reconocer diferencias y semejanzas</p>
+                                    <p><strong>Argumentar:</strong> Acción comunicativa para convencer</p>
+                                    <p><strong>Inferir:</strong> Interpretar realidad a partir de información</p>
+                                    <p><strong>Interpretar:</strong> Dar significado y comprensión</p>
+                                    <p><strong>Esquematizar:</strong> Organizar información visualmente</p>
+                                    <p><strong>Preguntar:</strong> Formular cuestionamientos estratégicos</p>
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">🧠 Estrategias de Memorización</h4>
+                                <div class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                                    <p>• <strong>Analizar:</strong> "minuciosa + sistemática"</p>
+                                    <p>• <strong>Resumir:</strong> "breves + precisos + esencial"</p>
+                                    <p>• <strong>Comparar:</strong> "diferencias + semejanzas"</p>
+                                    <p>• <strong>Argumentar:</strong> "comunicativa + convencer"</p>
+                                    <p>• <strong>Inferir:</strong> "interpretar + información"</p>
+                                    <p>• Conecta cada definición con ejemplos de diseño</p>
+                                    <p>• Practica aplicando cada habilidad diariamente</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preguntas de práctica -->
+                    <div class="bg-gray-50 dark:bg-gray-700/20 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4">🔍 Preguntas de Práctica</h3>
+                        
+                        <div class="space-y-6">
+                            <!-- Bloque 1: Autores y definiciones -->
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">📚 Bloque 1: Autores y Definiciones</h4>
+                                <div class="space-y-3">
+                                    <div class="p-3 bg-gray-50 dark:bg-gray-600 rounded">
+                                        <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Pregunta ejemplo:</strong> ¿Cuál es el origen griego de la palabra "crítico"?</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Piensa en: etimología, raíces griegas, significado original</p>
+                                    </div>
+                                    <div class="p-3 bg-gray-50 dark:bg-gray-600 rounded">
+                                        <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Pregunta ejemplo:</strong> ¿Qué autor define el pensamiento crítico como "auto correctivo, sensible al contexto y orientado por criterios"?</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Piensa en: características específicas de cada autor, definiciones exactas</p>
+                                    </div>
+                                    <div class="p-3 bg-gray-50 dark:bg-gray-600 rounded">
+                                        <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Pregunta ejemplo:</strong> ¿Quién identificó cinco categorías genéricas del pensamiento crítico?</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Piensa en: contribuciones específicas de cada autor, no solo definiciones</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bloque 2: Relaciones y decisiones -->
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">🎯 Bloque 2: Relaciones y Toma de Decisiones</h4>
+                                <div class="space-y-3">
+                                    <div class="p-3 bg-gray-50 dark:bg-gray-600 rounded">
+                                        <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Pregunta ejemplo:</strong> ¿Cuáles son las dos relaciones principales entre toma de decisión y habilidades de pensamiento?</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Piensa en: tipos de relaciones, individual vs compartido</p>
+                                    </div>
+                                    <div class="p-3 bg-gray-50 dark:bg-gray-600 rounded">
+                                        <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Pregunta ejemplo:</strong> ¿Qué caracteriza las bases de una decisión disciplinar?</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Piensa en: tipos de fundamentos, racionales vs empíricas vs creativas</p>
+                                    </div>
+                                    <div class="p-3 bg-gray-50 dark:bg-gray-600 rounded">
+                                        <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Pregunta ejemplo:</strong> ¿Qué concepto se relaciona con resolver problemas actuales o potenciales?</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Piensa en: propósito de los procesos de pensamiento</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bloque 3: Habilidades específicas -->
+                            <div class="bg-white dark:bg-gray-700 p-4 rounded">
+                                <h4 class="font-semibold text-gray-800 dark:text-gray-200 mb-3">🛠️ Bloque 3: Habilidades del Pensamiento</h4>
+                                <div class="space-y-3">
+                                    <div class="p-3 bg-gray-50 dark:bg-gray-600 rounded">
+                                        <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Pregunta ejemplo:</strong> ¿Qué habilidad se define como "mirada minuciosa y sistemática"?</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Piensa en: palabras clave específicas de cada definición</p>
+                                    </div>
+                                    <div class="p-3 bg-gray-50 dark:bg-gray-600 rounded">
+                                        <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Pregunta ejemplo:</strong> ¿Cuál es la habilidad que busca "reconocer diferencias y semejanzas"?</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Piensa en: procesos de contraste, similitudes y diferencias</p>
+                                    </div>
+                                    <div class="p-3 bg-gray-50 dark:bg-gray-600 rounded">
+                                        <p class="text-sm text-gray-700 dark:text-gray-300"><strong>Pregunta ejemplo:</strong> ¿Qué habilidad es "una acción comunicativa social para convencer"?</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Piensa en: aspecto comunicativo, persuasión, interacción social</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estrategias de estudio -->
+                <div class="bg-senati-blue text-white p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-4">📖 Estrategias Efectivas de Estudio</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div>
+                            <h4 class="font-semibold mb-3">🧠 Memorización Inteligente</h4>
+                            <ul class="space-y-2 text-blue-100 text-sm">
+                                <li>• Crea asociaciones visuales con conceptos</li>
+                                <li>• Usa técnicas mnemotécnicas</li>
+                                <li>• Relaciona teoría con ejemplos de diseño</li>
+                                <li>• Repasa conceptos antes de dormir</li>
+                                <li>• Escribe definiciones sin mirar</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3">📝 Práctica Activa</h4>
+                            <ul class="space-y-2 text-blue-100 text-sm">
+                                <li>• Explica conceptos a otra persona</li>
+                                <li>• Crea mapas mentales</li>
+                                <li>• Resuelve preguntas sin ver respuestas</li>
+                                <li>• Aplica habilidades en proyectos reales</li>
+                                <li>• Forma grupos de estudio</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-3">⏰ Gestión del Tiempo</h4>
+                            <ul class="space-y-2 text-blue-100 text-sm">
+                                <li>• Estudia en sesiones de 25-30 minutos</li>
+                                <li>• Toma descansos de 5-10 minutos</li>
+                                <li>• Repasa conceptos difíciles múltiples veces</li>
+                                <li>• Prioriza temas con mayor peso en evaluación</li>
+                                <li>• Practica bajo presión de tiempo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-senati-dark text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-4">
+                <h3 class="text-lg font-semibold">Módulo: Habilidades del Pensamiento Crítico</h3>
+                <p class="text-blue-200">Carrera: Diseño Gráfico Digital - SENATI</p>
+            </div>
+            <div class="border-t border-blue-700 pt-4">
+                <p class="text-blue-300">Material de Estudio - Preparación Académica 2025</p>
+                <p class="text-blue-400 text-sm mt-2">Desarrolla tu capacidad analítica y creativa para el diseño profesional</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Funciones de navegación
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Actualizar navegación
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Funcionalidad de tarjetas de estudio
+        document.addEventListener('DOMContentLoaded', function() {
+            // Añadir efectos de hover interactivos
+            const studyCards = document.querySelectorAll('.study-card');
+            studyCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                    this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+            
+            // Configurar navegación inicial
+            showSection('inicio');
+        });
+
+        // Función para resaltar conceptos importantes
+        function highlightConcept(element) {
+            element.style.backgroundColor = '#fef3cd';
+            setTimeout(() => {
+                element.style.backgroundColor = '';
+            }, 2000);
+        }
+
+        // Agregar funcionalidad de búsqueda rápida de conceptos
+        function searchConcept(term) {
+            const content = document.body.innerText.toLowerCase();
+            if (content.includes(term.toLowerCase())) {
+                // Scroll a la primera aparición
+                const elements = document.querySelectorAll('*');
+                for (let element of elements) {
+                    if (element.innerText.toLowerCase().includes(term.toLowerCase())) {
+                        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        highlightConcept(element);
+                        break;
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
